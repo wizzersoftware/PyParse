@@ -1,12 +1,23 @@
 from flask import Flask, render_template
-import feedparser
+import sqlite3
 
 app = Flask(__name__)
 
 @app.route('/')
 def index():
-    rss_feed = feedparser.parse('https://feeds.bbci.co.uk/portuguese/rss.xml')
-    return render_template('index.html', rss_feed=rss_feed)
+    conn = sqlite3.connect('data/pyparse.db')
+    conn.row_factory = sqlite3.Row
+    
+    articles = conn.execute(
+        'SELECT * FROM articles LIMIT 50'
+    ).fetchall()
+    
+    conn.close()
+    
+    return render_template(
+        'index.html',
+        articles = articles
+    )
 
 if __name__ == '__main__':
     app.run(debug=True)

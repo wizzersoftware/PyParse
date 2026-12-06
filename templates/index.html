@@ -12,11 +12,11 @@
 </head>
 <body>
 	<h1>RSS News</h1>
-	{% for post in rss_feed.entries %}
+	{% for article in articles %}
 	<div>
-		<h2>{{ post.title }}</h2>
-		<p>{{ post.description }}</p>
-		<p><a href="{{ post.link }}">Read more...</a></p>
+	<h2>{{ article["title"] }}</h2>
+    <p>{{ article["summary"] }}</p>
+    <a href="{{ article["url"] }}">Ler artigo</a>
 	</div>
 	{% endfor %}
 </body>
