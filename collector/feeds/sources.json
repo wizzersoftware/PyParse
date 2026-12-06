@@ -1,0 +1,26 @@
+[
+    {
+        "name": "BBC News Portuguese",
+        "url": "https://feeds.bbci.co.uk/portuguese/rss.xml",
+        "category": "general",
+        "enabled": true
+    },
+    {
+        "name": "CNN Brazil",
+        "url": "https://admin.cnnbrasil.com.br/sitemap-news.xml",
+        "category": "general",
+        "enabled": true
+    },
+    {
+        "name": "G1",
+        "url": "https://g1.globo.com/rss/g1/",
+        "category": "general",
+        "enabled": true
+    },
+    {
+        "name": "UOL Brazil",
+        "url": "https://www.uol.com.br/vueland/api/?loadComponent=XmlFeedRss",
+        "category": "general",
+        "enabled": true
+    }
+]
